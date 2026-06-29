@@ -1,0 +1,6 @@
+pydantic>=2.0
+# Optional — only needed for live LLM extraction (set ANTHROPIC_API_KEY).
+# The stub extractor and the smoke test run with pydantic alone.
+anthropic>=0.40
+
+# Dev only (run the test suite): pip install pytest
