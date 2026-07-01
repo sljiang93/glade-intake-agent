@@ -49,6 +49,8 @@ raw intake ─▶ EXTRACT ─▶ VALIDATE + GROUND ─▶ CONFLICT CHECK ─▶ 
 
 ## Run it
 
+Requires **Python 3.10+** (uses PEP 604 `X | None` syntax).
+
 ```bash
 pip install -r requirements.txt          # pydantic (anthropic is optional)
 python smoke_test.py                      # end-to-end, offline, <5s
@@ -70,7 +72,7 @@ structured outputs); without it the stub extractor runs. Sample intakes in
 
 ## What the three samples show
 - `intake_clean.txt` → all required fields confident → **auto-actionable**, writes only after `--approve`.
-- `intake_ambiguous.txt` → name + email caught, but **practice area is low-confidence → held for human review**, no write.
+- `intake_ambiguous.txt` → name + email caught, but the **practice area can't be determined → held for human review**, no write. (The stub reports this as low confidence; the live model reports it as a confident `unknown` — either way the field isn't trusted and the auto-path is blocked.)
 - `intake_missing_field.txt` → missing email (required) → **flagged by name**, held for review.
 
 ## Design decisions

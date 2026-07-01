@@ -5,6 +5,8 @@ the grounding (anti-hallucination) guard, conflict detection, the human-in-the-
 loop commit gate, idempotency, and the LLM extractor's lenient JSON parsing. All
 run offline with the stub extractor or hand-built extractions — no network.
 """
+from __future__ import annotations
+
 import os
 
 import pytest

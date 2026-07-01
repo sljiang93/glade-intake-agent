@@ -1,0 +1,10 @@
+[project]
+name = "glade-intake-agent"
+version = "0.1.0"
+description = "Human-in-the-loop AI agent that turns a raw client intake into a validated, audited matter."
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.0"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+dev = ["pytest"]
